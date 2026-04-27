@@ -94,7 +94,9 @@ Description=Renew certificates service
 [Service]
 Type=oneshot
 Environment="DESEC_TOKEN=x-xxxxxxxxxxxxxxxxxxxxxxxxxx"
+Environment="KUBECONFIG=/etc/rancher/k3s/k3s.yaml"
 ExecStart=/usr/bin/lego --dns desec -d '*.example.com' -d example.com --dns.propagation-wait 300s --path /path/.lego renew
+ExecStartPost=+/bin/bash -c '/usr/local/bin/k3s kubectl create secret tls tls-cert --cert=/path/.lego/certificates/_.example.com.crt --key=/path/.lego/certificates/_.example.com.key -n kube-system --dry-run=client -o yaml | /usr/local/bin/k3s kubectl apply -f -'
 User=example
 ```
 
