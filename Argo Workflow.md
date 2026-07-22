@@ -176,6 +176,39 @@ spec:
 
 Once created all the files that you need, you should go to the original repo (Where we created the github workflow) and add a new tag to make it trigger the workflow and change the tag on the chart repo with the sed commands.
 
+### Deploying Helm Charts
+
+To deploy a Helm Chart using ArgoCD, we'll need to create the following two files instead of the traditional manifests on the charts repository:
+
+- `Chart.yaml`: This file tells ArgoCD where to download the Helm chart. (The file name must be exactly `Chart.yaml`).
+
+```yaml
+apiVersion: v2
+name: <app>
+version: 1.0.0
+dependencies:
+  - name: <Chart Name>
+    version: "*"
+    repository: "<URL to Helm Repo>"
+```
+
+- **`values.yaml`**: This file overwrites the default variables of the chart.
+
+```yaml
+<Chart Name>:
+  existingSecret: "<app>-secrets"
+
+  ingress:
+    enabled: true
+    annotations:
+      traefik.ingress.kubernetes.io/router.tls: "true"
+    hosts:
+      - host:  <sublink>.example.com
+        paths:
+          - path: /
+            pathType: Prefix
+```
+
 ## Argo Setups
 
 Lastly lets create the app on ArgoCD, this gets all the .yaml on the directory that you did on the charts repo and deploy your app into your cluster, to do so go to the web app on argocd.example.com -> Applications -> New app and fill the fields with the things we just did.
@@ -210,3 +243,10 @@ Let the rest as is, and press the upper button `create` and it should deploy you
 
 And that's it, your app will be running flawlessly, you can add all the apps you can think and if you follow the steps it should have an automated deployment always that you add a new version tag to your github repo of the app.
 
+```
+
+```
+
+```
+
+```
