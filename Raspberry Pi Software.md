@@ -135,6 +135,24 @@ Subsystem       sftp    /usr/lib/openssh/sftp-server
 
 Thats all we need to do on the OS, we didnt put a firewall like iptables because we are going to port forward only the port 22, 80 and 443 so every attack to any other port will not work and stay at the router.
 
+### Disabling Wi-Fi
+
+Since our Raspberry Pi is connected to the router via Ethernet, to prevent interference with our home network, lets disable the Wi-Fi chip:
+
+Open the boot configuration file:
+
+```bash
+sudo vim.tiny /boot/firmware/config.txt
+```
+
+Append the following line at the end of the file:
+
+```bash
+dtoverlay=disable-wifi
+```
+
+Save the file and reboot the Raspberry Pi:
+
 ## Next Step
 
 All the software initial installation and configuration is done, the next thing we are going to do is to configure the router to give the Raspberry Pi an static ip address and port forwarding -> [Router Configuration](Router%20Configuration.md)
