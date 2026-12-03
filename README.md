@@ -17,7 +17,7 @@ The final distribution of this kubernetes setup will be a:
 - Automatic, no-charge, SSL/TLS certificate renewal.
 - Proxy handling the domain.
 - Automatic deployment based on git.
-- Intrusion detection and IP remediation with [CrowdSec](https://www.crowdsec.net/).
+- Intrusion detection and rate limiting with [CrowdSec](https://www.crowdsec.net/) and Traefik middlewares.
 
 ## Materials Used
 

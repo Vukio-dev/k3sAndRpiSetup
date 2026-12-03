@@ -2,10 +2,11 @@
 
 To protect all the exposed services, we'll install [CrowdSec](https://www.crowdsec.net/) and the [CrowdSec Traefik Bouncer plugin](https://github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin).
 
-The setup works in two parts:
+The setup works in three layers:
 
 - **Security Engine**: Reads Traefik's container access logs, detects malicious behavior using the `crowdsecurity/traefik` collection, and stores active ban decisions in the Local API (LAPI).
 - **Traefik Bouncer Middleware**: Runs inside Traefik on the `websecure` entrypoint, syncs banned IPs from LAPI in `stream` mode, and blocks malicious requests with `403 Forbidden` before they reach any of our apps.
+- **Rate Limit**: Built-in Traefik middlewares attached to `websecure` that cap `rateLimit` and `inFlightReq` with `429 Too Many Requests`.
 
 ## Bouncer Secret
 
@@ -127,6 +128,54 @@ And apply it with:
 sudo kubectl apply -f ~/k3s/crowdsec/crowdsec-middleware.yaml
 ```
 
+### Rate Limit and In-Flight Request Middlewares
+
+Before updating Traefik, let's also create `Middleware` in `kube-system`:
+
+Let's create `~/k3s/traefik/traefik-rate-limit.yaml`:
+
+```bash
+vim.tiny ~/k3s/traefik/traefik-rate-limit.yaml
+```
+
+Inside the file, let's put:
+
+```yaml
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: rate-limit
+  namespace: kube-system
+
+spec:
+  rateLimit:
+    average: 100
+    burst: 200
+    period: 1s
+    sourceCriterion:
+      ipStrategy:
+        depth: 0
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: in-flight-req
+  namespace: kube-system
+
+spec:
+  inFlightReq:
+    amount: 50
+    sourceCriterion:
+      ipStrategy:
+        depth: 0
+```
+
+And apply it with:
+
+```bash
+sudo kubectl apply -f ~/k3s/traefik/traefik-rate-limit.yaml
+```
+
 ### Update Traefik Configuration
 
 Now we need to update Traefik's `HelmChartConfig` to configure:
@@ -135,7 +184,7 @@ Now we need to update Traefik's `HelmChartConfig` to configure:
 2. **`logs.access`**: Enables JSON access logs on stdout so `crowdsec-agent` read them.
 3. **`experimental.plugins.bouncer`**: Downloads the [crowdsec-bouncer-traefik-plugin](https://github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin/releases).
 4. **`volumes`**: Mounts the `crowdsec-bouncer-key` Secret.
-5. **`ports.websecure.middlewares`**: Attaches `kube-system-crowdsec-bouncer@kubernetescrd`  to the HTTPS entrypoint.
+5. **`ports.websecure.middlewares`**: Attaches `kube-system-crowdsec-bouncer@kubernetescrd`, `kube-system-in-flight-req@kubernetescrd` and `kube-system-rate-limit@kubernetescrd` to the HTTPS entrypoint.
 
 > [!IMPORTANT]
 > Applying this, replaces the `HelmChartConfig` created in [K3S Setup](K3S%20Setup.md) (`~/k3s/traefik/traefik-redirect.yaml`).
@@ -192,13 +241,15 @@ spec:
       websecure:
         middlewares:
           - kube-system-crowdsec-bouncer@kubernetescrd
+          - kube-system-in-flight-req@kubernetescrd
+          - kube-system-rate-limit@kubernetescrd
 ```
 
 Apply it and wait for Traefik to start:
 
 ```bash
 sudo kubectl apply -f ~/k3s/traefik/traefik-crowdsec.yaml
-sudo kubectl rollout status deployment/traefik -n kube-system
+sudo kubectl get pods -n kube-system -w
 ```
 
 ## Next Step
