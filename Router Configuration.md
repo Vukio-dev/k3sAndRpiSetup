@@ -34,7 +34,7 @@ To get the Port Forwarding to work you will need a PublicIP address, it doesn't 
 
 To set it, once you are sure that you have an public IP (You don't need to know which one exactly), open again the admin page of your router and find something like `Port Forwarding` in my case it is on Internet -> Port Forwarding.
 
-And we are gonna add 3 rules to the port forwarding, we want to make that all the trafic that comes to our public IP to the ports 22 (ssh), 80 (http) and 443 (https) its redirected to the same port to the Raspberry, in that way we can access to it from anywere.
+And we are gonna add 3 rules to the port forwarding, we want to make that all the trafic that comes to our public IP to the ports 80 (http) and 443 (https) its redirected to the same port to the Raspberry, and the port 2222 to be redirected to the 22 (ssh) to mitigate attacks, in that way we can access to it from anywere.
 
 <div align="center">
   <img src="assets/router/portForwarding/portConfig.png" alt="portConfig" width="500">
