@@ -6,3 +6,5 @@ Firstly lets install and configure k3s and the wildcard SSL/TLS certificate we j
 
 And then, lets implement the continuous deployment ([K3S Continuous Deployment](K3S%20Continuous%20Deployment.md))
 
+And finally, lets protect all exposed services against malicious traffic ([K3S Security](K3S%20Security.md))
+

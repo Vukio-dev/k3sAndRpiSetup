@@ -85,5 +85,5 @@ Then you can press connect and it should appear Successful as the connection sta
 
 ## Next Step
 
-And that's it with the config, now we just need to deploy our apps and create the directory on charts, how to do all the workflow will be explained on the next section -> [App Deployment](App%20Deployment.md)
+And that's it with the config, next we'll secure our cluster ingress against attacks before deploying our apps -> [K3S Security](K3S%20Security.md)
 

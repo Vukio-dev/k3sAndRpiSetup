@@ -17,6 +17,7 @@ The final distribution of this kubernetes setup will be a:
 - Automatic, no-charge, SSL/TLS certificate renewal.
 - Proxy handling the domain.
 - Automatic deployment based on git.
+- Intrusion detection and IP remediation with [CrowdSec](https://www.crowdsec.net/).
 
 ## Materials Used
 
@@ -44,6 +45,7 @@ These are the exact materials i made this setup work, they can vary in your case
 - [K3S](K3S.md)
   - [K3S Setup](K3S%20Setup.md)
   - [K3S Continuous Deployment](K3S%20Continuous%20Deployment.md)
+  - [K3S Security](K3S%20Security.md)
 - [App Deployment](App%20Deployment.md)
   - [Github Workflow](Github%20Workflow.md)
   - [Argo Workflow](Argo%20Workflow.md)
