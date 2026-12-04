@@ -6,7 +6,7 @@ To work, kubernetes need to have the apps on a docker container, so we need to f
 
 To do it, firstly you need to create a Dockerfile with the needs of your app (Remember to use a base image that can run on arm).
 
-As an example, this is the Dockerfile of my discord bot [echobot](https://github.com/000Volk000/echoBot):
+As an example, this is the Dockerfile of my discord bot [echobot](https://github.com/Vukio-dev/echoBot):
 
 ```Dockerfile
 FROM python:3.14 AS echobot

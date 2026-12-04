@@ -52,6 +52,6 @@ These are the exact materials i made this setup work, they can vary in your case
 
 ## License
 
-Created under the MIT License. See [LICENSE](https://github.com/000Volk000/k3sAndRpiSetup/blob/main/LICENSE) for more information.
+Created under the MIT License. See [LICENSE](https://github.com/Vukio-dev/k3sAndRpiSetup/blob/main/LICENSE) for more information.
 
 Created by [Darío Martínez Kostyuk](https://linktree.volkhost.es/) - 2026
